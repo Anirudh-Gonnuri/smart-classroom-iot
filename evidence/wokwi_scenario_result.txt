@@ -1,0 +1,72 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+Smart Classroom ready
+[Smart Classroom T1-T7] Expected text matched: "Smart Classroom ready"
+[STATUS] light=50 lux (DARK) | motion=YES | occupied=YES idle=0s | temp=25.0 C | LIGHT ON | FAN OFF
+[Smart Classroom T1-T7] Expected text matched: "(DARK) | motion=YES | occupied=YES idle=0s | temp=25.0 C | LIGHT ON | FAN OFF"
+[Smart Classroom T1-T7] expect-pin esp:D25 == 1
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=25.0 C | LIGHT OFF | FAN OFF
+[Smart Classroom T1-T7] Expected text matched: "(BRIGHT) | motion=YES | occupied=YES idle=0s | temp=25.0 C | LIGHT OFF | FAN OFF"
+[Smart Classroom T1-T7] expect-pin esp:D25 == 0
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=31.0 C | LIGHT OFF | FAN ON
+[Smart Classroom T1-T7] Expected text matched: "temp=31.0 C | LIGHT OFF | FAN ON"
+[Smart Classroom T1-T7] expect-pin esp:D26 == 1
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=31.0 C | LIGHT OFF | FAN ON
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=28.5 C | LIGHT OFF | FAN ON
+[Smart Classroom T1-T7] Expected text matched: "temp=28.5 C | LIGHT OFF | FAN ON"
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=28.5 C | LIGHT OFF | FAN ON
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=26.0 C | LIGHT OFF | FAN OFF
+[Smart Classroom T1-T7] Expected text matched: "temp=26.0 C | LIGHT OFF | FAN OFF"
+[Smart Classroom T1-T7] expect-pin esp:D26 == 0
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=26.0 C | LIGHT OFF | FAN OFF
+[STATUS] light=800 lux (BRIGHT) | motion=YES | occupied=YES idle=0s | temp=28.5 C | LIGHT OFF | FAN OFF
+[Smart Classroom T1-T7] Expected text matched: "temp=28.5 C | LIGHT OFF | FAN OFF"
+[STATUS] light=50 lux (DARK) | motion=YES | occupied=YES idle=0s | temp=28.5 C | LIGHT ON | FAN OFF
+[STATUS] light=50 lux (DARK) | motion=YES | occupied=YES idle=0s | temp=31.0 C | LIGHT ON | FAN ON
+[Smart Classroom T1-T7] Expected text matched: "temp=31.0 C | LIGHT ON | FAN ON"
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=1s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=2s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=3s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=4s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=5s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=6s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=7s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=8s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=9s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=10s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=11s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=12s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=13s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=14s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=15s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=16s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=17s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=18s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=19s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=20s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=21s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=22s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=23s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=24s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=25s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=26s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=27s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=28s | temp=31.0 C | LIGHT ON | FAN ON
+[STATUS] light=50 lux (DARK) | motion=no | occupied=YES idle=29s | temp=31.0 C | LIGHT ON | FAN ON
+[Smart Classroom T1-T7] Expected text matched: "motion=no | occupied=YES idle=29s | temp=31.0 C | LIGHT ON | FAN ON"
+[STATUS] light=50 lux (DARK) | motion=no | occupied=no idle=30s | temp=31.0 C | LIGHT OFF | FAN OFF
+[Smart Classroom T1-T7] Expected text matched: "motion=no | occupied=no idle=30s | temp=31.0 C | LIGHT OFF | FAN OFF"
+[Smart Classroom T1-T7] expect-pin esp:D25 == 0
+[Smart Classroom T1-T7] expect-pin esp:D26 == 0
+[STATUS] light=50 lux (DARK) | motion=YES | occupied=YES idle=0s | temp=31.0 C | LIGHT ON | FAN ON
+[Smart Classroom T1-T7] Expected text matched: "motion=YES | occupied=YES idle=0s | temp=31.0 C | LIGHT ON | FAN ON"
+[Smart Classroom T1-T7] Scenario completed successfully

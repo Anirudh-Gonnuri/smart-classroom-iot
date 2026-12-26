@@ -1,0 +1,42 @@
+# T1-T7 on the simulated ESP32. Wokwi scenarios cannot trigger the PIR part, so this test diagram uses a
+# push button on the same pin (GPIO 27). LDR, DHT22 and both LEDs are the same parts as in ../../diagram.json.
+#   wokwi-cli --scenario t1_t7.yaml --timeout 90000 .
+name: Smart Classroom T1-T7
+version: 1
+steps:
+  - wait-serial: 'Smart Classroom ready'
+  # T1 dark + motion -> light ON
+  - set-control: { part-id: ldr1, control: lux, value: 50 }
+  - set-control: { part-id: motion, control: pressed, value: 1 }
+  - wait-serial: '(DARK) | motion=YES | occupied=YES idle=0s | temp=25.0 C | LIGHT ON | FAN OFF'
+  - expect-pin: { part-id: esp, pin: D25, value: 1 }
+  # T2 bright + motion -> light OFF
+  - set-control: { part-id: ldr1, control: lux, value: 800 }
+  - wait-serial: '(BRIGHT) | motion=YES | occupied=YES idle=0s | temp=25.0 C | LIGHT OFF | FAN OFF'
+  - expect-pin: { part-id: esp, pin: D25, value: 0 }
+  # T3 above 30 C -> fan ON
+  - set-control: { part-id: dht1, control: temperature, value: 31 }
+  - wait-serial: 'temp=31.0 C | LIGHT OFF | FAN ON'
+  - expect-pin: { part-id: esp, pin: D26, value: 1 }
+  # T5 27-30 C coming from above -> fan stays ON
+  - set-control: { part-id: dht1, control: temperature, value: 28.5 }
+  - wait-serial: 'temp=28.5 C | LIGHT OFF | FAN ON'
+  # T4 below 27 C -> fan OFF
+  - set-control: { part-id: dht1, control: temperature, value: 26 }
+  - wait-serial: 'temp=26.0 C | LIGHT OFF | FAN OFF'
+  - expect-pin: { part-id: esp, pin: D26, value: 0 }
+  # T5 27-30 C coming from below -> fan stays OFF
+  - set-control: { part-id: dht1, control: temperature, value: 28.5 }
+  - wait-serial: 'temp=28.5 C | LIGHT OFF | FAN OFF'
+  # T6 both ON, then 30 s without motion -> both OFF
+  - set-control: { part-id: ldr1, control: lux, value: 50 }
+  - set-control: { part-id: dht1, control: temperature, value: 31 }
+  - wait-serial: 'temp=31.0 C | LIGHT ON | FAN ON'
+  - set-control: { part-id: motion, control: pressed, value: 0 }
+  - wait-serial: 'motion=no | occupied=YES idle=29s | temp=31.0 C | LIGHT ON | FAN ON'
+  - wait-serial: 'motion=no | occupied=no idle=30s | temp=31.0 C | LIGHT OFF | FAN OFF'
+  - expect-pin: { part-id: esp, pin: D25, value: 0 }
+  - expect-pin: { part-id: esp, pin: D26, value: 0 }
+  # T7 motion again -> resumes from current readings
+  - set-control: { part-id: motion, control: pressed, value: 1 }
+  - wait-serial: 'motion=YES | occupied=YES idle=0s | temp=31.0 C | LIGHT ON | FAN ON'
