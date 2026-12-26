@@ -10,12 +10,12 @@ RUN ON WOKWI.COM
 
 RUN IN VS CODE
 Install the Wokwi extension, open this folder and run "Wokwi: Start Simulator".
-firmware.bin is included. To rebuild: pio run, then copy .pio/build/esp32dev/firmware.bin and .elf here.
+The compiled firmware is included. To rebuild: pio run, then copy .pio/build/esp32dev/firmware.bin and .elf here.
 
 TESTS
 Rules on a PC:      g++ -std=c++17 -o test_rules test/test_rules.cpp && ./test_rules
 Simulated ESP32:    cd test/wokwi && wokwi-cli --scenario t1_t7.yaml --timeout 90000 .
-                    (needs a rebuild first for firmware.elf, and a WOKWI_CLI_TOKEN)
+                    (needs a WOKWI_CLI_TOKEN)
 Wokwi scenarios cannot trigger the PIR part, so the automated test uses a push button on the same pin (GPIO 27).
 
 FILES
