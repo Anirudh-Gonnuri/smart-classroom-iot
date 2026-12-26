@@ -1,0 +1,9 @@
+T1	PASS	50 lux, motion	light ON, fan OFF
+T2	PASS	800 lux, motion	light OFF, fan OFF
+T3	PASS	occupied, 31 C	light OFF, fan ON
+T4	PASS	occupied, 26 C	light OFF, fan OFF
+T5a	PASS	28.5 C reached from 26 C: stays OFF	light OFF, fan OFF
+T5b	PASS	28.5 C reached from 31 C: stays ON	light OFF, fan ON
+T6a	PASS	29.5 s without motion: still ON	light ON, fan ON
+T6b	PASS	30 s without motion: both OFF	light OFF, fan OFF
+T7	PASS	motion again, 50 lux, 31 C	light ON, fan ON
