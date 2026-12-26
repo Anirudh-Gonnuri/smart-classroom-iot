@@ -1,0 +1,21 @@
+{
+  "version": 1, "author": "Smart Classroom", "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -130, "left": -220, "attrs": { "delayTime": "1", "inhibitTime": "0" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 30, "left": -270, "attrs": { "lux": "50" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -150, "left": 20, "attrs": { "temperature": "25", "humidity": "50" } },
+    { "type": "wokwi-led", "id": "light", "top": -20, "left": 260, "attrs": { "color": "yellow", "label": "LIGHT" } },
+    { "type": "wokwi-led", "id": "fan", "top": 70, "left": 260, "attrs": { "color": "blue", "label": "FAN" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 20, "left": 170, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 110, "left": 170, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []], ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["pir1:VCC", "esp:VIN", "red", []], ["pir1:GND", "esp:GND.2", "black", []], ["pir1:OUT", "esp:D27", "orange", []],
+    ["ldr1:VCC", "esp:3V3", "red", []], ["ldr1:GND", "esp:GND.2", "black", []], ["ldr1:AO", "esp:D34", "violet", []],
+    ["dht1:VCC", "esp:3V3", "red", []], ["dht1:GND", "esp:GND.1", "black", []], ["dht1:SDA", "esp:D15", "green", []],
+    ["esp:D25", "r1:1", "gold", []], ["r1:2", "light:A", "gold", []], ["light:C", "esp:GND.1", "black", []],
+    ["esp:D26", "r2:1", "blue", []], ["r2:2", "fan:A", "blue", []], ["fan:C", "esp:GND.1", "black", []]
+  ]
+}
